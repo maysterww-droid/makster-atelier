@@ -1,0 +1,9 @@
+import {Buffer} from 'node:buffer';
+export const BUCKET='makster-office-private';
+export class ProductionStorage{
+ constructor({url,key,fetchImpl=fetch}){this.url=url;this.key=key;this.fetch=fetchImpl;}
+ async request(path,init={}){return this.fetch(this.url+'/storage/v1/'+path,{...init,headers:{apikey:this.key,Authorization:'Bearer '+this.key,...init.headers},signal:AbortSignal.timeout(25000)});}
+ async ensure(){let r=await this.request('bucket/'+BUCKET);if(r.status===404||r.status===400){const missing=await r.json().catch(()=>({}));if(r.status===400&&!/not found/i.test(JSON.stringify(missing)))throw Object.assign(Error('PRIVATE_STORAGE_UNAVAILABLE'),{status:503});r=await this.request('bucket',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:BUCKET,name:BUCKET,public:false,file_size_limit:3000000,allowed_mime_types:['image/jpeg','image/png','video/mp4']})});if(!r.ok){const check=await this.request('bucket/'+BUCKET);if(!check.ok||(await check.json()).public)throw Object.assign(Error('PRIVATE_STORAGE_UNAVAILABLE'),{status:503});}}else if(!r.ok)throw Object.assign(Error('PRIVATE_STORAGE_UNAVAILABLE'),{status:503});else if((await r.json()).public)throw Object.assign(Error('STORAGE_MUST_BE_PRIVATE'),{status:503});}
+ async put(path,bytes,mime){const r=await this.request('object/'+BUCKET+'/'+path,{method:'POST',headers:{'content-type':mime,'x-upsert':'false'},body:bytes});if(!r.ok){const d=await r.json().catch(()=>({}));if(!(r.status===409||d.statusCode==='409'||d.error==='Duplicate'))throw Object.assign(Error('PRIVATE_UPLOAD_FAILED'),{status:503});}}
+ async get(path){const r=await this.request('object/authenticated/'+BUCKET+'/'+path);if(!r.ok)throw Object.assign(Error('PRIVATE_ASSET_UNAVAILABLE'),{status:404});return new Uint8Array(await r.arrayBuffer());}
+}
