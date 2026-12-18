@@ -1,6 +1,6 @@
-// A private, atomic QA checkpoint in an EXISTING staging table. No image binaries.
+// A private, atomic QA checkpoint in an EXISTING staging table. Small bounded QA derivatives only; originals remain in Drive.
 export const ORG='3ac6478a-a986-451f-9425-ba383aaa4ceb';
-export const CHECKPOINT='60100000-0000-4000-a000-000000000001';
+export const CHECKPOINT='70000000-0000-4000-a000-000000000001';
 export const SCOPE='MAKSTER_OFFICE_QA_601';
 const allowed=new Set(['creativeAssets','contentDraftSets','officeContent','publishJobs','contentPerformance','growthSyncSnapshots','growthAuditLog','officeCampaigns','officeApprovals','officeAgentRuns','officeCycles','officeOwnerBriefs']);
 const owned=x=>x?.smm?.scope==='MAKSTER_SMM_6'&&x.smm.brandId==='makster-atelier';

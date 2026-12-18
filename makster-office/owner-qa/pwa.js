@@ -1,0 +1,1 @@
+(()=>{let prompt;const b=document.getElementById('installOffice');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;b.hidden=false});b.onclick=async()=>{if(prompt){await prompt.prompt();prompt=null;b.hidden=true}};if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});})();
