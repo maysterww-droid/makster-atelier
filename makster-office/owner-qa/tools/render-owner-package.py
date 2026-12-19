@@ -5,7 +5,7 @@ slides + 3 standalone Stories and a self-contained manifest package for one impo
 from PIL import Image,ImageDraw,ImageFont,ImageOps
 from pathlib import Path
 import hashlib,base64,json,textwrap,argparse
-ap=argparse.ArgumentParser();ap.add_argument('--repo',required=True);ap.add_argument('--output',required=True);a=ap.parse_args();repo=Path(a.repo);out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
+ap=argparse.ArgumentParser();ap.add_argument('--repo',required=True);ap.add_argument('--output',required=True);ap.add_argument('--large-detail',action='store_true');a=ap.parse_args();repo=Path(a.repo);out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
 W=1080;BG='#101a21';GOLD='#d8b772';WHITE='#f6f0e5';MUTED='#b4c3c4'
 fonts='/usr/share/fonts/truetype/dejavu/'
 def font(n,serif=False,bold=False):return ImageFont.truetype(fonts+('DejaVuSerif' if serif else 'DejaVuSans')+('-Bold' if bold else '')+'.ttf',n)
@@ -35,8 +35,17 @@ im,d=base(1350,'Realizace MAKSTER / 01');txt(d,(60,145),'Světlo. Klid.\nVaše k
 pic(im,0,(60,355,1020,1135));pic(im,2,(706,800,986,1090));d.rectangle((700,794,992,1096),outline=GOLD,width=5);d.rectangle((60,1050,650,1135),fill=BG);txt(d,(82,1065),'Skutečný projekt, vlastní charakter.',27,width=550);footer(im,d,'01',1350);save(im,'carousel-emotion',[ids[0],ids[2]],['CROP','EDITORIAL_LAYOUT','DETAIL_INSET','TYPOGRAPHY','BRAND_LOGO'])
 # Material / lighting proof: real close-up crop, labelled without invented specs.
 im,d=base(1350,'Nábytek pod lupou / 02');txt(d,(60,150),'Velký rozdíl\nv malých detailech.',64,serif=True,spacing=6)
-pic(im,1,(60,335,490,1035));pic(im,2,(520,335,1020,820));s=sources[2];sw,sh=s.size;crop=(0,int(sh*.38),int(sw*.65),int(sh*.73));pic(im,2,(520,850,1020,1100),crop)
-d.line((680,750,970,750),fill=GOLD,width=4);d.ellipse((668,738,692,762),fill=GOLD);d.rectangle((538,1085,1000,1140),fill=BG);txt(d,(542,1100),'Zvětšený skutečný detail',25,width=450);txt(d,(60,1060),'Matná čela.\nDubový dekor.\nIntegrované světlo.',27,width=420,spacing=8);footer(im,d,'02',1350);save(im,'carousel-detail',ids,['CROP','REAL_DETAIL_MAGNIFICATION','COLLAGE','POINTER','TYPOGRAPHY','BRAND_LOGO'])
+s=sources[2];sw,sh=s.size;crop=(0,int(sh*.38),int(sw*.65),int(sh*.73))
+if a.large_detail:
+ pic(im,2,(60,335,1020,840),crop);pic(im,1,(60,870,490,1100));pic(im,2,(520,870,1020,1100));d.rectangle((60,335,1020,840),outline=GOLD,width=4)
+else:
+ pic(im,1,(60,335,490,1035));pic(im,2,(520,335,1020,820));pic(im,2,(520,850,1020,1100),crop)
+d.line((680,750,970,750),fill=GOLD,width=4);d.ellipse((668,738,692,762),fill=GOLD)
+if a.large_detail:
+ txt(d,(60,1140),'Skutečný detail. Bez změny konstrukce.',28,width=940)
+else:
+ d.rectangle((538,1085,1000,1140),fill=BG);txt(d,(542,1100),'Zvětšený skutečný detail',25,width=450);txt(d,(60,1060),'Matná čela.\nDubový dekor.\nIntegrované světlo.',27,width=420,spacing=8)
+footer(im,d,'02',1350);save(im,'carousel-detail',ids,['CROP','REAL_DETAIL_MAGNIFICATION','COLLAGE','POINTER','TYPOGRAPHY','BRAND_LOGO'])
 # Educational slide: a practical checklist, never false project dimensions.
 im,d=base(1350,'MAKSTER LAB / 03');txt(d,(60,150),'Než řeknete:\n„To je moje kuchyně.“',61,serif=True,spacing=7);pic(im,0,(710,350,1020,1090))
 for j,(title,body) in enumerate([('01 / Prostor','Ověřte rozměry a návaznosti v místnosti.'),('02 / Povrch','Barvu i dekor porovnejte na skutečném vzorku.'),('03 / Světlo','Prohlédněte pracovní plochu při denním i večerním světle.')]):
