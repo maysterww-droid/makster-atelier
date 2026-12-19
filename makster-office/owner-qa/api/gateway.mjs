@@ -6,7 +6,7 @@ export default async function handler(req,res){
  const u=new URL(req.url,'https://qa.invalid'),raw=req.query?.route??u.searchParams.get('route');
  const route=Array.isArray(raw)?raw.join('/'):String(raw||'');
  const full=route.startsWith('api/')?'/'+route:'/api/'+route;
- if(req.method==='GET'&&full==='/api/v1/health')return send(200,{version:'7.2.1 · Marketing Office',externalExecution:'OFF'});
+ if(req.method==='GET'&&full==='/api/v1/health')return send(200,{version:'7.2.2 · Marketing Office',externalExecution:'OFF'});
  if(!full.startsWith('/api/v1/smm/'))return send(403,{error:'LEGACY_API_NOT_EXPOSED_IN_SMM_QA'});
  const path=full.slice('/api/v1/smm'.length);
  if(path.startsWith('/agent/'))return send(403,{error:'USE_SCOPED_AGENT_ENDPOINT'});
