@@ -50,7 +50,7 @@ begin
   select d.decrypted_secret::jsonb into result from makster_office_private.meta_connection c join vault.decrypted_secrets d on d.id=c.secret_id where c.singleton; return coalesce(result,'null'::jsonb);
  elsif op='status' then
   select metadata||jsonb_build_object('hasToken',secret_id is not null,'updatedAt',updated_at) into result from makster_office_private.meta_connection where singleton;
-  return jsonb_build_object('connection',coalesce(result,'{"status":"NOT_CONNECTED","hasToken":false}'::jsonb),'worker',jsonb_build_object('mode','DRY_RUN','lastRun',(select jsonb_build_object('at',created_at,'result',r.result) from makster_office_private.worker_runs r order by created_at desc limit 1),'cronInstalled',exists(select 1 from cron.job where jobname='makster-office-731-dry-run' and active)));
+  return jsonb_build_object('connection',coalesce(result,'{"status":"NOT_CONNECTED","hasToken":false}'::jsonb),'worker',jsonb_build_object('mode','DRY_RUN','lastRun',(select jsonb_build_object('at',created_at,'result',r.result) from makster_office_private.worker_runs r order by created_at desc limit 1),'cronInstalled',exists(select 1 from cron.job where jobname='makster-office-731-dry-run'),'cronActive',exists(select 1 from cron.job where jobname='makster-office-731-dry-run' and active)));
  elsif op='revoke_local' then
   select secret_id into oldid from makster_office_private.meta_connection where singleton;
   update makster_office_private.meta_connection set secret_id=null,metadata=metadata||'{"status":"AUTHORIZATION_REQUIRED","revoked":true}',updated_at=now() where singleton;
