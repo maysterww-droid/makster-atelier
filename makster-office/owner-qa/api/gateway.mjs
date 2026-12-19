@@ -6,7 +6,7 @@ export default async function handler(req,res){
  const u=new URL(req.url,'https://qa.invalid'),raw=req.query?.route??u.searchParams.get('route');
  const route=Array.isArray(raw)?raw.join('/'):String(raw||'');
  const full=route.startsWith('api/')?'/'+route:'/api/'+route;
- if(req.method==='GET'&&full==='/api/v1/health')return send(200,{version:'7.2.2 · Marketing Office',externalExecution:'OFF'});
+ if(req.method==='GET'&&full==='/api/v1/health')return send(200,{version:'7.3 · Marketing Office',externalExecution:'OFF'});
  if(!full.startsWith('/api/v1/smm/'))return send(403,{error:'LEGACY_API_NOT_EXPOSED_IN_SMM_QA'});
  const path=full.slice('/api/v1/smm'.length);
  if(path.startsWith('/agent/'))return send(403,{error:'USE_SCOPED_AGENT_ENDPOINT'});
@@ -17,7 +17,7 @@ export default async function handler(req,res){
   let origin;try{origin=new URL(req.headers.origin).host;}catch{return send(403,{error:'SAME_ORIGIN_REQUIRED'});}
   if(origin!==req.headers.host)return send(403,{error:'SAME_ORIGIN_REQUIRED'});
  }
- try{const r=await fetch('https://gkqntgfrbngspvrsqvmx.supabase.co/functions/v1/makster-office-qa70?route='+encodeURIComponent(path),{method:req.method,headers:{'content-type':'application/json','x-makster-bridge':process.env.MAKSTER_QA_BRIDGE_TOKEN,'idempotency-key':String(req.headers['idempotency-key']||'')},...(req.method==='POST'?{body:JSON.stringify(req.body||{})}:{}),signal:AbortSignal.timeout(30000)});
+ try{const r=await fetch('https://gkqntgfrbngspvrsqvmx.supabase.co/functions/v1/makster-office-qa73?route='+encodeURIComponent(path),{method:req.method,headers:{'content-type':'application/json','x-makster-bridge':process.env.MAKSTER_QA_BRIDGE_TOKEN,'idempotency-key':String(req.headers['idempotency-key']||'')},...(req.method==='POST'?{body:JSON.stringify(req.body||{})}:{}),signal:AbortSignal.timeout(30000)});
   if(['image/jpeg','image/png','video/mp4'].includes(r.headers.get('content-type'))){res.statusCode=r.status;res.setHeader('Content-Type',r.headers.get('content-type'));res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Content-Type-Options','nosniff');return res.end(Buffer.from(await r.arrayBuffer()));}const data=await r.json();return send(r.status,data);
  }catch{return send(503,{error:'QA_BACKEND_UNAVAILABLE'});}
 }
