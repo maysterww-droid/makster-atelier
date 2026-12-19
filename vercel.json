@@ -20,5 +20,10 @@
       "destination": "https://www.maksteratelier.com/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "feature/makster-ai-office-7-0-foundation": false
+    }
+  }
 }
