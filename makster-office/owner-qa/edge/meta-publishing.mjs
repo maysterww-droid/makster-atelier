@@ -1,4 +1,5 @@
 // MAKSTER-only staging queue. No live dispatch can be enabled by an HTTP request.
+import {isRejectedCreative} from '../creative-policy-742.mjs';
 import {randomUUID} from 'node:crypto';
 import {owned} from './foundation.mjs';
 const fail=(code,status=400)=>{throw Object.assign(Error(code),{status})};
@@ -16,7 +17,7 @@ export const FORMAT_MATRIX=Object.freeze([
  {network:'facebook',format:'STORY',api:'/photos published=false → /photo_stories',support:'UNVERIFIED',restriction:'Photo Stories adapter is test-only; current primary endpoint documentation could not be retrieved; video Stories BLOCKED'}
 ]);
 export function metaConfiguration(env={}){const required=['MAKSTER_META_APP_ID','MAKSTER_META_APP_SECRET','MAKSTER_META_REDIRECT_URI','MAKSTER_META_VAULT_CONFIGURED'];const missing=required.filter(k=>!env[k]);return{status:missing.length?'NOT_CONNECTED':'AUTHORIZATION_REQUIRED',missing,accountType:'NOT_VERIFIED',permissionsVerified:false,tokenStatus:'NOT_CONFIGURED',appReview:'NOT_VERIFIED',businessVerification:'NOT_VERIFIED',execution:'OFF',scheduler:'NOT_INSTALLED',mediaDelivery:'BLOCKED_PRIVATE_PREVIEW_URL',formats:FORMAT_MATRIX};}
-export function approvalValid(p,version){return !!p&&!p.smm.testOnly&&!p.smm.archivedAt&&p.smm.version===version&&p.smm.status==='OWNER_APPROVED'&&p.smm.approval?.version===version&&p.smm.approval?.actor==='owner';}
+export function approvalValid(p,version){return !!p&&!isRejectedCreative(p)&&!p.smm.testOnly&&!p.smm.archivedAt&&p.smm.version===version&&p.smm.status==='OWNER_APPROVED'&&p.smm.approval?.version===version&&p.smm.approval?.actor==='owner';}
 export function summary(networks){const a=Object.values(networks).map(x=>x.status);if(a.every(x=>x==='PUBLISHED'))return 'PUBLISHED';if(a.includes('PUBLISHED'))return 'PARTIALLY_PUBLISHED';if(a.includes('PUBLISHING'))return 'PUBLISHING';if(a.every(x=>x==='CANCELLED'))return 'CANCELLED';if(a.includes('RECONCILE_REQUIRED'))return 'RECONCILE_REQUIRED';if(a.includes('FAILED'))return 'FAILED';return a.includes('RETRY')?'RETRY':'SCHEDULED';}
 export function publicJob(row){const j=structuredClone(row);j.smm.status=summary(j.smm.networks);return j;}
 export class MetaPublishingService{

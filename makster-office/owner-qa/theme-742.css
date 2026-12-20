@@ -1,0 +1,39 @@
+/* Light luxury — existing navigation and functionality, new contrast tokens. */
+:root{--surface-alt:#252421;--header:#171715;--nav:#171715;--input:#22211e;--control:#bfa16b;--control-text:#211c15;--accent-ink:#e7c88d;--subtle:#c0b9ad;--focus:#d6b876;--selected:#39352e;--selected-ink:#f7e7c0;--media:#151513;--bg:#181816;--panel:#22211e;--ink:#f6f2e9;--muted:#c0b9ad;--line:#4c4840;--soft:#302e29;--green:#acd5b7;--green-bg:#253c2c}
+:root[data-theme=light]{color-scheme:light;--surface-alt:#eee8dd;--header:#fffdf8;--nav:#f4efe6;--input:#fffdf9;--control:#b49a65;--control-text:#201c16;--accent-ink:#76551e;--subtle:#655e53;--focus:#8c6b36;--selected:#e8ddc8;--selected-ink:#493718;--media:#e9e4da;--bg:#f6f2e9;--panel:#fffdf9;--ink:#282620;--muted:#655e53;--line:#d5cbbb;--soft:#eee8dd;--green:#285b3c;--green-bg:#e4f0e5}
+.marketing-office .marketing-header,.marketing-office .bottom-office-nav{background:var(--header);border-color:var(--line)}
+.marketing-office .marketing-layout nav{background:var(--nav);border-color:var(--line)}
+.marketing-office .marketing-layout nav button,.marketing-office .bottom-office-nav button,.marketing-office .marketing-header .brand small{color:var(--subtle)}
+.marketing-office .marketing-layout nav button.active,.marketing-office .bottom-office-nav button.active{background:var(--selected);color:var(--selected-ink);box-shadow:inset 3px 0 var(--focus)}
+.marketing-office .marketing-header button,.marketing-office .marketing-header select{background:var(--surface-alt);color:var(--ink);border:1px solid var(--line);width:auto}
+.marketing-office .marketing-header .theme-label{margin:0;display:flex;align-items:center;gap:6px;min-width:0;font-size:12px}
+.marketing-office .marketing-header .theme-label select{min-height:44px;font-size:13px;padding:5px 8px;max-width:122px}
+.marketing-office .header-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.marketing-office .card,.marketing-office .marketing-metric,.marketing-office .smm-media-card,.marketing-office .creative-tile,.marketing-office .kpi,.marketing-office dialog{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.marketing-office .card h3,.marketing-office .eyebrow,.marketing-office .number,.marketing-office .kpi strong,.marketing-office .menu-category h3{color:var(--accent-ink)}
+.marketing-office .page-intro p,.marketing-office .marketing-meta,.marketing-office .smm-summary,.marketing-office .smm-media-body small,.marketing-office .kpi small,.marketing-office .language-note,.marketing-office .creative-tile p,.marketing-office .before-after figcaption,.marketing-office .production-slides figcaption,.marketing-office .weekday,.marketing-office .agent-card>summary small{color:var(--subtle)}
+.marketing-office input,.marketing-office textarea,.marketing-office select{background:var(--input);color:var(--ink);border-color:var(--line)}
+.marketing-office input::placeholder,.marketing-office textarea::placeholder{color:var(--subtle)}
+.marketing-office button{background:var(--control);color:var(--control-text)}
+.marketing-office button.secondary,.marketing-office button.card-link,.marketing-office .menu-grid button,.marketing-office .studio-switch button,.marketing-office .photo-steps span,.marketing-office .pill,.marketing-office .marketing-status span,.marketing-office .calendar-day{background:var(--surface-alt);color:var(--ink);border-color:var(--line)}
+.marketing-office .bottom-office-nav button{background:transparent}
+.marketing-office .bottom-office-nav button.active,.marketing-office .calendar-day.selected,.marketing-office .studio-switch button[aria-pressed=true],.marketing-office .photo-steps span.active,.marketing-office .calendar-toolbar button[aria-pressed=true]{background:var(--selected);color:var(--selected-ink);border-color:var(--focus)}
+.marketing-office .calendar-day small,.marketing-office a{color:var(--accent-ink)}
+.marketing-office .calendar-day i{background:var(--green)}
+.marketing-office .snapshot-note,.marketing-office .production-package blockquote{background:var(--surface-alt);color:var(--ink);border-color:var(--focus)}
+.marketing-office .card>summary,.marketing-office .agent-card>summary{background:var(--surface-alt);color:var(--ink)}
+.marketing-office .production-item,.marketing-office .meta-job{border-color:var(--line)}
+.marketing-office .creative-tile>img,.marketing-office .creative-tile>video,.marketing-office .studio-stage,.marketing-office .before-after img,.marketing-office .before-after canvas,.marketing-office .production-slides img,.marketing-office .production-slides video{background:var(--media)}
+.marketing-office button:focus-visible,.marketing-office a:focus-visible,.marketing-office summary:focus-visible,.marketing-office select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.marketing-office .creative-tile{padding-bottom:14px}
+.marketing-office .creative-tile h4{font-family:Georgia,serif;font-size:21px;font-weight:500;line-height:1.2}
+.marketing-office .creative-tile>img{object-fit:contain;max-height:520px}
+.marketing-office .creative-tile>video{aspect-ratio:9/16;max-height:65dvh}
+.marketing-office .creative-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.marketing-office .creative-lane{margin:24px 0}
+.marketing-office .creative-lane>h3{font-size:19px;color:var(--ink);margin:0 0 8px;letter-spacing:0;text-transform:none}
+.marketing-office .creative-status{border-left:3px solid var(--focus);padding:10px 12px;background:var(--surface-alt);margin:10px 0;color:var(--ink)}
+.marketing-office .creative-block{border-left-color:#ac744e}
+.marketing-office #mediaViewer73{background:#12110f;color:#f6f2e9}
+.marketing-office #mediaViewer73 button{background:#e5d7bd;color:#241e13}
+@media(max-width:600px){.marketing-office .creative-grid{grid-template-columns:1fr}.marketing-office .theme-label span{display:none}.marketing-office .marketing-header .theme-label select{max-width:95px;font-size:12px;padding:4px}.marketing-office .marketing-header .brand strong{font-size:10px}.marketing-office .header-tools{gap:4px}.marketing-office .marketing-header button{padding:5px;min-height:44px}.marketing-office .brand-logo{width:34px;height:34px}}
