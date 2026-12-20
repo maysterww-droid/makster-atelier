@@ -37,3 +37,5 @@
 .marketing-office #mediaViewer73{background:#12110f;color:#f6f2e9}
 .marketing-office #mediaViewer73 button{background:#e5d7bd;color:#241e13}
 @media(max-width:600px){.marketing-office .creative-grid{grid-template-columns:1fr}.marketing-office .theme-label span{display:none}.marketing-office .marketing-header .theme-label select{max-width:95px;font-size:12px;padding:4px}.marketing-office .marketing-header .brand strong{font-size:10px}.marketing-office .header-tools{gap:4px}.marketing-office .marketing-header button{padding:5px;min-height:44px}.marketing-office .brand-logo{width:34px;height:34px}}
+/* Foundation's details.card rule has greater specificity than .card alone. */
+.marketing-office details.card>summary,.marketing-office details.creative-manual>summary,.marketing-office .agent-card>summary{background:var(--surface-alt);color:var(--ink);border-radius:inherit}
