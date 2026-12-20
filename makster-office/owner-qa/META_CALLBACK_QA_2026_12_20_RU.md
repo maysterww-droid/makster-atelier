@@ -13,3 +13,18 @@
 Публикации, реклама и платные AI API OFF. Metricool, чужие Cron и другие проекты не изменяются. Новые подписки не создаются. Реальные форматы/лимиты нельзя считать проверенными до успешного подключения. STOP FOR OWNER QA после развёртывания диагностического preview.
 
 Первичные источники: https://developers.facebook.com/docs/graph-api/reference/page/ ; https://developers.facebook.com/docs/graph-api/overview/ ; https://supabase.com/docs/guides/functions/deploy.md .
+
+
+## Повторная проверка: 15:32 Прага
+
+После новой авторизации показано общее сообщение; в журнале выделенной qa731 есть ответ 502. Meta connection по-прежнему 0. Конкретный Graph error_code прежний транспорт не сохранял, поэтому фактический этап этого сбоя не доказан.
+
+В исходнике обнаружен запрос IG User с account_type; поле отсутствует в официальном справочнике выбранного Facebook Login IGUser. Запрос исправлен на id,username. Профессиональная связь проверяется через instagram_business_account фиксированной Page, доступ к IG User и точное имя; Business/Creator не выдумывается: сохраняется PROFESSIONAL_SUBTYPE_UNVERIFIED и accountTypeVerified=false. Instagram Stories остаются заблокированы существующим требованием BUSINESS. Источник: https://developers.facebook.com/docs/graph-api/reference/shadow-ig-user/ ; https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login .
+
+Необязательная проверка publishing quota больше не отменяет проверенный OAuth при временной ошибке, неподдерживаемом запросе или отказе прав. В таком случае quota=NOT_AVAILABLE с причиной; истёкший токен всё ещё блокирует сохранение. Это не включает отправки и не подтверждает квоту/доступность Stories.
+
+Graph transport теперь передаёт безопасные stage, числовые graphCode/graphSubcode без исходного сообщения, URL, токенов или ID других аккаунтов. Callback сохраняет эти поля в очищенном редиректе; UI показывает этап и код. Выделенная Edge записывает только эту безопасную диагностику, чтобы следующую ошибку можно было проверить серверно.
+
+Проверено 22/22 теста smm-731. Включены успешное чтение поддерживаемых IG полей без ложной классификации Business, quota-unavailable без потери grant, отказ по истёкшему токену и сохранение безопасного Graph-кода в редиректе. Живая авторизация после исправления ещё не выполнена.
+
+Дополнительно выполнены tests/smm-73.test.mjs и tests/smm-731.test.mjs вместе: 39/39 PASS, включая запрет live transport и Instagram Stories при неподтверждённом Business.
