@@ -204,5 +204,7 @@ if not a.stills_only:
  if a.film in ['both','advert']:render_movie('advert',24)
  if a.film in ['both','lab']:render_movie('lab',26,Path(a.voice) if a.voice else None)
 assert [hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]==original_hashes
+if a.motion_only:
+ index=[{'slug':p.parent.name,'title':json.loads(p.read_text())['title'],'files':[x.name for x in p.parent.iterdir() if x.suffix in ['.jpg','.mp4'] and x.name!='silent.mp4'],'package':str((p.parent/'package.makster.json').relative_to(O))} for p in sorted(O.glob('*/manifest.json'))]
 (O/'sample-index.json').write_text(json.dumps({'version':'7.4','project':'PRJ-KITCHEN-UNDER-BEAMS','samples':index,'originalHashes':original_hashes,'publishing':'OFF','newSubscriptionsCzk':0,'rawAiReferenceUse':'REJECTED_FOR_FURNITURE_PIXELS; LOW_FREQUENCY_LIGHT_ONLY','voice':'LOCAL_PIPER' if a.voice else 'UNAVAILABLE'},ensure_ascii=False,indent=2))
 print('DONE',len(index),'packages',flush=True)
