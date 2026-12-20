@@ -64,6 +64,9 @@ def package(slug,title,files,kind,copy,concept):
   fs.append(meta)
  items=[{'id':slug+'-item','type':kind,'title':title,'fileIds':[f['id'] for f in fs],'channels':['instagram','facebook'],'captions':{'instagram':copy+' Více v profilu. #maksteratelier #nabyteknamiru #kuchyne','facebook':copy+' https://www.maksteratelier.com/'}}]
  verified=['Zdroj: skutečný projekt PRJ-KITCHEN-UNDER-BEAMS.','Původní fotografie zůstávají beze změny.','Úprava světla nepřenáší AI geometrii ani nové předměty.']
+ if slug=='lab':
+  attribution='Hlas: Piper cs_CZ-jirka-medium, CC0; základ Hi-Fi TTS / NVIDIA / Bakhturina et al., 2021, CC BY 4.0: https://www.openslr.org/109/ . Syntetická řeč.'
+  for channel in items[0]['captions']:items[0]['captions'][channel]+=' '+attribution
  if slug=='lab':verified+=['3D seřízení: boční, výškové a hloubkové; dokumentace Blum.','Zdroj: https://www.blum.com/eu/en/products/hingesystems/clip-top-blumotion/assembly/','Schéma je obecné; konkrétní model pantů v projektu nebyl ověřen.','Hlas: lokální Piper, cs_CZ-jirka-medium, dataset CC0.']
  if kind=='REEL':verified+=['Hudba: vlastní syntéza bez cizích nahrávek a samplů; komerční použití IG/FB povoleno.','Hlas i hudba vyžadují poslech a schválení vlastníkem.']
  data={'schema':'makster.content-package.v1','brandId':'makster-atelier','packageId':'creative74-'+slug,'title':'7.4 · '+title,'language':'CS','sourcePhotoIds':source_ids,'files':fs,'items':items,'provenance':{'creator':'Codex','model':'Codex; ChatGPT image generation (lighting reference only)','method':'CREATIVE74 / local renderer + original pixels; no paid AI API','verifiedFacts':verified},'concept':concept+' | Художественный образец. Без даты публикации. OWNER QA. Исходная AI-картинка с изменёнными деталями отклонена; используются только оригинальные пиксели мебели.'}
@@ -124,16 +127,9 @@ if not a.motion_only:
 
 def probe(p):return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)]))
 def music(path,duration,mode='premium'):
- sr=44100;t=np.arange(int(duration*sr))/sr;audio=np.zeros_like(t);bpm=80;beat=.75
- chords=[[146.832,184.997,220,277.183],[130.813,164.814,195.998,246.942],[174.614,220,261.626,329.628],[130.813,164.814,195.998,246.942]]
- for k in range(math.ceil(duration/3)):
-  start=k*3;mask=(t>=start)&(t<start+3);u=t[mask]-start;env=np.minimum(u/.3,1)*np.minimum((3-u)/.8,1)
-  for f in chords[k%4]:audio[mask]+=.023*env*(np.sin(2*np.pi*f*u)+.18*np.sin(2*np.pi*2*f*u))
-  for b in range(4):
-   ts=start+b*beat;sel=(t>=ts)&(t<ts+.65);u=t[sel]-ts;f=chords[k%4][b%4]*2;audio[sel]+=.06*np.exp(-u*6)*np.sin(2*np.pi*f*u)
-  sel=(t>=start)&(t<start+.4);u=t[sel]-start;audio[sel]+=.08*np.exp(-u*13)*np.sin(2*np.pi*(44*u+30*(1-np.exp(-u*10))/10))
- fade=np.minimum(t/1.2,1)*np.minimum((duration-t)/1.8,1);audio*=fade;stereo=np.stack([audio,np.roll(audio,220)],axis=1);stereo=np.clip(stereo,-.8,.8)
- with wave.open(str(path),'wb') as w:w.setparams((2,2,sr,0,'NONE','not compressed'));w.writeframes(np.int16(stereo*32767).tobytes())
+ from creative_sound import render_music
+ return render_music(path,duration,mode)
+
 
 def diagram(im,axis,phase):
  d=ImageDraw.Draw(im);x=260;y=600;dx=int(math.sin(phase*math.pi*2)*22) if axis in [0,2] else 0;dy=int(math.sin(phase*math.pi*2)*22) if axis==1 else 0
@@ -188,7 +184,7 @@ def render_movie(slug,duration,voice=None):
   proc.stdin.write(im.tobytes())
   if frame%180==0:print(slug,frame,'/',total,flush=True)
  proc.stdin.close();assert proc.wait()==0
- track=folder/'music.wav';music(track,duration);video=folder/'reel.mp4';inputs=['-i',str(silent),'-i',str(track)];filters='[1:a]volume=0.85,afade=t=in:d=1.2,afade=t=out:st='+str(duration-1.8)+':d=1.8[mix]';mapping='[mix]'
+ track=folder/'music.wav';music(track,duration,'educational' if voice else 'premium');video=folder/'reel.mp4';inputs=['-i',str(silent),'-i',str(track)];filters='[1:a]volume=0.85,afade=t=in:d=1.2,afade=t=out:st='+str(duration-1.8)+':d=1.8[mix]';mapping='[mix]'
  if voice:
   inputs+=['-i',str(voice)];filters=f'[2:a]apad,atrim=0:{duration},asplit=2[v][side];[1:a][side]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[duck];[duck][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[mix]'
  subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y',*inputs,'-filter_complex',filters,'-map','0:v','-map',mapping,'-c:v','libx264','-preset','slow','-b:v',str(int((1820000*8/duration)-64000)),'-maxrate','850k','-bufsize','1700k','-c:a','aac','-b:a','64k','-t',str(duration),'-movflags','+faststart','-pix_fmt','yuv420p','-threads','2',str(video)],check=True)
