@@ -29,7 +29,7 @@ def mux(folder,duration,voice=None):
   filters=f'[2:a]apad,atrim=0:{duration},asplit=2[v][side];[1:a][side]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[duck];[duck][v]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89[mix]'
  logo_index=3 if voice else 2
  inputs+=['-i',str(Path('public/media/monogram.webp').resolve())]
- filters+=';[mix]loudnorm=I=-18:TP=-1.5:LRA=7[aout]'
+ filters+=';[mix]loudnorm=I=-18:TP=-3:LRA=7,alimiter=limit=0.7:level=false'+('' if voice else ',volume=0.5')+'[aout]'
  filters+=f';[{logo_index}:v]scale=72:72[logo];[0:v][logo]overlay=948:1780:format=auto[vout]'
  run([*inputs,'-filter_complex',filters,'-map','[vout]','-map','[aout]','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-threads','2','-c:a','aac','-b:a','128k','-t',str(duration),'-movflags','+faststart',str(folder/'reel-master.mp4')])
  # Existing protected Office intake has a 2 MB/file limit. Keep a separate master.
