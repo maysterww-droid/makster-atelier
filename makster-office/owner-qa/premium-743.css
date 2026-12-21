@@ -70,3 +70,6 @@
 .sound-row-head744 small{display:block;color:var(--subtle);margin-top:4px}.sound-row744 details small{display:block;margin:6px 0}
 .sound-row744 button{min-height:36px}.sound-row744 button[aria-pressed=true],.sound-filter744 button[aria-pressed=true]{background:var(--selected);color:var(--selected-ink)}
 #soundVideo744{display:block;max-height:440px;width:100%;object-fit:contain;background:var(--media);border-radius:8px;margin:8px auto}
+.tile-channels744{display:flex;align-items:center;gap:4px}
+#soundProgress744{display:block;width:100%;height:8px;accent-color:var(--focus);margin:7px 0}
+#soundPlayback744{display:block;color:var(--subtle);margin:4px 0}
