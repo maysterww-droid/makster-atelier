@@ -1,0 +1,64 @@
+MAKSTER Sound Studio — three excerpts for internal owner audition.
+Kevin MacLeod (incompetech.com) — Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+A — Immersed — USUAN1600010 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1600010
+B — Lobby Time — USUAN1600054 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1600054
+C — Dream Culture — USUAN1300046 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1300046
+Changes: 20-second excerpts (A/B from 00:15, C from 00:22), fade in/out, MP3 re-encoding.
+No endorsement by author implied. Public use requires attribution, license link and indication of edits; platform-specific music rights/claims must be checked before release.
+
+7.4.4 — individual tracks verified 2026-12-21.
+
+Airport Lounge — Kevin MacLeod — USUAN1100806 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100806
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1100806.mp3; original offset 18 s; 45 s excerpt, re-encoded with short fades; SHA256 3548afe834d0e9cf5eea69d4b8a50ce01255855a2ddfa66c9049ad55cfca827c
+
+Kool Kats — Kevin MacLeod — USUAN1100601 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100601
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1100601.mp3; original offset 12 s; 45 s excerpt, re-encoded with short fades; SHA256 48225e9e8860378f5bf804c40ff324c530af39ceab5d37c26077665b3fd5b89c
+
+Study And Relax — Kevin MacLeod — USUAN1900030 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1900030
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1900030.mp3; original offset 15 s; 45 s excerpt, re-encoded with short fades; SHA256 3df29f7f5e6ffe6a012227218cc1f07a5d913d46630e75ca458dc04da1674487
+
+Night in Venice — Kevin MacLeod — USUAN1900056 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1900056
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1900056.mp3; original offset 12 s; 45 s excerpt, re-encoded with short fades; SHA256 706b9b937cb6fcebfe6b2bafadf53ede88632a07f45db6071df7e285df06aa21
+
+Space Jazz — Kevin MacLeod — USUAN2100030 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN2100030
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN2100030.mp3; original offset 24 s; 45 s excerpt, re-encoded with short fades; SHA256 de7084aa67202e32007d5c431228d328f094e20895566cb1450b9affee6ac4d3
+
+Backed Vibes (clean) — Kevin MacLeod — USUAN1100479 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100479
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1100479.mp3; original offset 14 s; 45 s excerpt, re-encoded with short fades; SHA256 9ccad6515e87248c4d8080ee572cd71890bf88ccaf0246d1b2be1000bb01bd67
+
+Porch Swing Days - slower — Kevin MacLeod — USUAN1100715 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100715
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1100715.mp3; original offset 15 s; 45 s excerpt, re-encoded with short fades; SHA256 0ebe9b50185faba8294976fbf8bb366dc06d1dc7f419b86580236712f82bbc52
+
+Ambiment — Kevin MacLeod — USUAN1100630 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100630
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Source candidate only; audio not verified/hosted.
+
+Canon in D for Two Harps — Kevin MacLeod — USUAN2000015 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN2000015
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN2000015.mp3; original offset 30 s; 45 s excerpt, re-encoded with short fades; SHA256 eefebbfeac6fd3d91edd6a84759b4da1b3b541f845543ce5abb1ddbf79d2070a
+
+Inspired — Kevin MacLeod — USUAN1600022 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1600022
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1600022.mp3; original offset 20 s; 45 s excerpt, re-encoded with short fades; SHA256 7071b8489d52aed7e0af5ef04351b466c9e2cb55b14fefdd4618d9a73150c333
+
+Windswept — Kevin MacLeod — USUAN1100757 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100757
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1100757.mp3; original offset 18 s; 45 s excerpt, re-encoded with short fades; SHA256 6c7612ec6e46e0f4b6e3dbac3f3a4c278f1d72cf1702cec5a771925a8a8fb302
+
+At Rest — Kevin MacLeod — USUAN1100748 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100748
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1100748.mp3; original offset 18 s; 45 s excerpt, re-encoded with short fades; SHA256 5bedd14d0d2d9398d3aa4ec25219a9238ce296328f0f691bc5aaced00d4257cb
+
+Carefree — Kevin MacLeod — USUAN1400037 — https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Stored: music744/USUAN1400037.mp3; original offset 14 s; 45 s excerpt, re-encoded with short fades; SHA256 f08ed084eea0d57cc7de769ee1536e3cf208d0b0908d13eb7a4f9dfdef79052b
+
+CC BY 4.0 permits commercial use, sharing and adaptation with attribution, link to license, indication of modifications and no implied endorsement. Advertising permission under copyright license is not clearance by Meta; platform-specific restrictions, automated claims and Content ID remain unverified. For Meta Sound Collection verify each track and permitted platform uses; no redistribution into Office without licence. Pixabay and Mixkit: do not mirror standalone audio without explicit redistribution permission. No paid licenses acquired.
