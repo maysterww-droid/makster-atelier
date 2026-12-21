@@ -31,3 +31,8 @@ test('choosing and saving music is only a local preference',()=>{
  assert.equal(Object.keys(p).sort().join(','),'saved,track,volume');
  assert.doesNotMatch(file('sound-743.js').toString(),/\bfetch\(|\/meta\/|\/production\//);
 });
+test('7.4.3 SHOWCASE is routed to its video studio; rejected predecessor stays rejected',async()=>{
+ const p=await import('../owner-qa/creative-policy-742.mjs');
+ assert.equal(p.isShowcase({provenance:{method:'CREATIVE743 / SHOWCASE / photo film'}}),true);
+ assert.equal(p.isRejectedCreative({packageId:'creative742-showcase'}),true);
+});
