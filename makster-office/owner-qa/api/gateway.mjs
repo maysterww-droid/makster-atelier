@@ -8,7 +8,7 @@ export default async function handler(req,res){
  const u=new URL(req.url,'https://qa.invalid'),raw=req.query?.route??u.searchParams.get('route');
  const route=Array.isArray(raw)?raw.join('/'):String(raw||'');
  const full=route.startsWith('api/')?'/'+route:'/api/'+route;
- if(req.method==='GET'&&full==='/api/v1/health')return send(200,{version:'7.6 · Marketing Operations',externalExecution:'OFF'});
+ if(req.method==='GET'&&full==='/api/v1/health')return send(200,{version:'7.6.1 · Marketing Operations',externalExecution:'OFF'});
  if(!full.startsWith('/api/v1/smm/'))return send(403,{error:'LEGACY_API_NOT_EXPOSED_IN_SMM_QA'});
  let path=full.slice('/api/v1/smm'.length);
  if(path.startsWith('/first-live/')){if(!['/first-live/status','/first-live/preflight'].includes(path))return send(403,{error:'DIRECT_SCHEDULER_ONLY'});path=path.replace('/first-live/','/independent751/direct-');}if(path.startsWith('/meta/auth/'))return metaAuth(req,res,path);
